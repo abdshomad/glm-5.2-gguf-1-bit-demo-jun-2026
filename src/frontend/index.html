@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLM-5.2 1-bit GGUF Local Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation & Control Panel -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">🦥</div>
+                <div class="brand-text">
+                    <h1>GLM-5.2 Local</h1>
+                    <p>1-Bit GGUF Demo</p>
+                </div>
+            </div>
+
+            <div class="server-status" id="server-status-container">
+                <span>API Status</span>
+                <div class="status-indicator">
+                    <span class="status-dot" id="status-dot"></span>
+                    <span id="status-text">Checking...</span>
+                </div>
+            </div>
+
+            <div class="settings-panel">
+                <!-- Reasoning settings -->
+                <div class="setting-group">
+                    <label class="setting-label" for="reasoning-effort">Reasoning Effort</label>
+                    <div class="select-wrapper">
+                        <select id="reasoning-effort" class="custom-select">
+                            <option value="high" selected>High Effort (Balanced)</option>
+                            <option value="max">Max Effort (Complex)</option>
+                            <option value="disabled">Disabled (No Thinking)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Temperature setting -->
+                <div class="setting-group">
+                    <div class="slider-container">
+                        <label class="setting-label" for="temp-slider">Temperature</label>
+                        <span id="temp-val" class="slider-val">1.0</span>
+                    </div>
+                    <input type="range" id="temp-slider" class="custom-range" min="0.0" max="2.0" step="0.05" value="1.0">
+                </div>
+
+                <!-- Top-P setting -->
+                <div class="setting-group">
+                    <div class="slider-container">
+                        <label class="setting-label" for="topp-slider">Top-P</label>
+                        <span id="topp-val" class="slider-val">0.95</span>
+                    </div>
+                    <input type="range" id="topp-slider" class="custom-range" min="0.0" max="1.0" step="0.05" value="0.95">
+                </div>
+
+                <!-- Max Tokens setting -->
+                <div class="setting-group">
+                    <div class="slider-container">
+                        <label class="setting-label" for="tokens-slider">Max Output Tokens</label>
+                        <span id="tokens-val" class="slider-val">2048</span>
+                    </div>
+                    <input type="range" id="tokens-slider" class="custom-range" min="128" max="4096" step="128" value="2048">
+                </div>
+
+                <!-- System Stats Display -->
+                <div class="stats-card">
+                    <h3>Performance Monitor</h3>
+                    <div class="stat-row">
+                        <span class="stat-lbl">Inference Speed</span>
+                        <span class="stat-val" id="stat-speed">-- t/s</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-lbl">Time to First Token</span>
+                        <span class="stat-val" id="stat-ttft">-- ms</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-lbl">Total Tokens</span>
+                        <span class="stat-val" id="stat-tokens">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-lbl">Hardware Profile</span>
+                        <span class="stat-val" style="color: var(--primary);">2x L40 + CPU</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <!-- Header bar -->
+            <header class="chat-header">
+                <div class="header-model-info">
+                    <h2>unsloth/GLM-5.2-GGUF (UD-IQ1_S)</h2>
+                    <p>744B Mixture-of-Experts (40B Active) • 1M Context Window</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" id="clear-btn" title="Clear Conversation">
+                        🗑️
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat workspace -->
+            <div class="messages-container" id="chat-messages">
+                <!-- Welcome Empty State -->
+                <div class="welcome-container" id="welcome-container">
+                    <div class="welcome-logo">🧠</div>
+                    <h1 class="welcome-title">GLM-5.2 1-Bit Reasoning</h1>
+                    <p class="welcome-desc">
+                        Experience the strongest open model running locally using Unsloth's Dynamic 1-bit quantization. 
+                        Ask coding, math, or complex reasoning questions to see the deep thinking process in real-time.
+                    </p>
+                    <div class="suggested-prompts">
+                        <div class="prompt-card" onclick="fillPrompt('Write a complex Python script implementing a custom async HTTP parser.')">
+                            <h4>🐍 Code Synthesis</h4>
+                            <p>Write an async HTTP parser in Python from scratch.</p>
+                        </div>
+                        <div class="prompt-card" onclick="fillPrompt('How many r\'s are in the word strawberry? Explain your thinking step by step.')">
+                            <h4>🍓 Reasoning Challenge</h4>
+                            <p>Verify counting spelling details with thinking effort.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat input bar -->
+            <div class="chat-input-container">
+                <div class="input-box-wrapper">
+                    <textarea id="chat-input" class="chat-textarea" placeholder="Type a message or paste a prompt..." rows="1"></textarea>
+                    <button id="send-btn" class="send-btn" disabled>
+                        <span>➔</span>
+                    </button>
+                </div>
+                <div class="input-info-text">
+                    GLM-5.2 local inference uses dynamic CPU offloading. Local responses may stream with higher latency during thinking cycles.
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
